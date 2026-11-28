@@ -12,6 +12,19 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
+// ─── Dark mode ───────────────────────────────────────
+(function() {
+  const btn = document.querySelector('#theme-toggle');
+  const saved = localStorage.getItem('darkMode');
+  if (saved === '1') document.body.classList.add('dark');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const d = document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', d ? '1' : '0');
+    });
+  }
+})();
+
 // ─── Init ────────────────────────────────────────────
 stats.init();
 timer.init();

@@ -12,6 +12,7 @@
     <div class="tabs">
       <button class="tab active" data-tab="timer">🍅 Таймер</button>
       <button class="tab" data-tab="planner">📋 Планер</button>
+      <button class="theme-toggle" id="theme-toggle" title="Тёмная/светлая тема">🌙</button>
     </div>
 
     <!-- Tab: Timer -->
@@ -54,6 +55,13 @@
         <button class="btn" id="btn-start">▶ Старт</button>
         <button class="btn btn-secondary" id="btn-pause">⏸ Пауза</button>
         <button class="btn btn-secondary" id="btn-reset">↺ Сброс</button>
+        <button class="btn btn-secondary pip-btn" id="btn-pip">📌 PiP</button>
+      </div>
+
+      <!-- Floating mini-timer (PiP) -->
+      <div class="pip-timer" id="pip-timer" hidden>
+        <div class="pip-time" id="pip-display">25:00</div>
+        <div class="pip-dot" id="pip-dot"></div>
       </div>
 
       <div class="timer-stats">
