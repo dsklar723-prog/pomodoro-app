@@ -1,0 +1,147 @@
+/* ─── Reset & Base ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f0eb; min-height: 100vh; display: flex; justify-content: center;
+  color: #2c3e2e;
+}
+.app { max-width: 520px; width: 100%; padding: 20px; }
+
+/* ─── Tabs ──────────────────────────────────────────── */
+.tabs { display: flex; gap: 0; margin-bottom: 24px; }
+.tab {
+  flex: 1; padding: 10px; border: none; background: #e8e0d6; cursor: pointer;
+  font-size: 1.1rem; border-radius: 8px 8px 0 0; transition: 0.2s;
+}
+.tab.active { background: #d35400; color: #fff; font-weight: 600; }
+.tab:not(.active):hover { background: #d5ccc0; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ─── Timer: Tomato ─────────────────────────────────── */
+.tomato { text-align: center; margin-bottom: 20px; }
+.tomato-svg { width: 180px; height: 180px; margin: 0 auto; display: block; }
+.tomato-body { transition: fill 0.5s; }
+.tomato-time {
+  font-size: 3rem; font-weight: 700; margin-top: 8px; letter-spacing: 2px;
+}
+.tomato-progress { color: #888; font-size: 0.9rem; margin-top: 4px; }
+
+/* Timer settings */
+.timer-settings { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+.timer-settings label {
+  font-size: 0.9rem; color: #555; display: flex; align-items: center; gap: 6px;
+}
+.timer-settings input {
+  width: 50px; padding: 4px 0; text-align: center; border: 1px solid #ccc;
+  border-radius: 6px; font-size: 1rem;
+}
+
+/* Timer controls */
+.timer-controls { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.btn {
+  padding: 8px 20px; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 1rem; background: #d35400; color: #fff; transition: 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-secondary { background: #bdc3c7; color: #333; }
+
+/* Tomato ring animation */
+.tomato-ring { transition: stroke-dashoffset 0.5s linear; }
+
+/* Planner: files */
+.planner-files.visible { display: block; margin-top: 12px; }
+.planner-files h3 { font-size: 0.95rem; color: #555; margin-bottom: 6px; }
+.file-item {
+  padding: 7px 10px; cursor: pointer; border-radius: 6px; font-size: 0.9rem;
+  color: #444; transition: 0.1s; margin: 1px 0;
+}
+.file-item:hover { background: #ddd; color: #000; }
+.file-item.active { background: #d35400; color: #fff; font-weight: 500; }
+
+/* Planner: note content */
+.note-content {
+  background: #faf8f5; padding: 14px; border-radius: 8px; max-height: 420px;
+  overflow-y: auto; font-size: 0.88rem; line-height: 1.6;
+}
+.note-content .task-done { opacity: 0.35; }
+.note-content .task-done span { opacity: 0.35; text-decoration: line-through; }
+.note-content .task-line { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 0.88rem; cursor: pointer; }
+.note-content .task-line input[type=checkbox] { margin: 0; width: 16px; height: 16px; cursor: pointer; }
+.note-content .task-line span { flex: 1; }
+.note-content h3, .note-content h4, .note-content h5 { color: #333; margin: 8px 0 4px; }
+.note-content li { margin: 2px 0; }
+.wiki-link { color: #d35400; border-bottom: 1px dashed; cursor: pointer; }
+
+/* Planner: textarea для правки */
+#edit-area {
+  width: 100%; height: 100px; margin-top: 6px; border: 1px solid #ddd;
+  border-radius: 6px; padding: 8px; font-family: monospace; font-size: 0.82rem;
+  resize: vertical; display: block;
+}
+
+/* Planner bottom stats */
+.planner-stats {
+  margin-top: 20px; padding: 14px; background: #f0ece6; border-radius: 8px;
+  font-size: 0.85rem; color: #555;
+}
+.timer-stats { text-align: center; color: #666; font-size: 0.85rem; }
+
+/* ─── Planner ───────────────────────────────────────── */
+.planner-obsidian-status {
+  text-align: center; padding: 6px; border-radius: 6px; font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.planner-obsidian-status.online { background: #d5f5d5; color: #3a7; }
+.planner-obsidian-status.offline { background: #f5d5d5; color: #a33; }
+
+/* Categories - animated entrance */
+.planner-categories { display: flex; flex-direction: column; gap: 8px; }
+.planner-cat {
+  display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+  background: #fff; border-radius: 10px; cursor: pointer; border: 1px solid #ddd;
+  opacity: 0; transform: translateX(-20px); transition: all 0.3s ease-out;
+}
+.planner-cat.visible { opacity: 1; transform: translateX(0); }
+.planner-cat:hover { background: #f0ebe4; border-color: #d35400; }
+.cat-icon { font-size: 1.5rem; }
+.cat-label { font-size: 1rem; font-weight: 500; }
+
+/* Files list */
+.planner-files { margin-top: 12px; display: none; }
+.planner-files.visible { display: block; }
+.planner-files h3 { font-size: 0.95rem; color: #555; margin-bottom: 6px; }
+.file-item {
+  padding: 6px 10px; cursor: pointer; border-radius: 6px; font-size: 0.9rem;
+  color: #444; transition: 0.15s;
+}
+.file-item:hover { background: #f0ebe4; }
+
+/* File content (markdown rendered) */
+.planner-content { margin-top: 12px; display: none; }
+.planner-content.visible { display: block; }
+.planner-content h4 { font-size: 1rem; margin-bottom: 6px; color: #333; }
+.planner-content .note-content {
+  background: #faf8f5; padding: 12px; border-radius: 8px; max-height: 400px;
+  overflow-y: auto; font-size: 0.88rem; line-height: 1.5;
+}
+.planner-content .note-content .task-done {
+  opacity: 0.4; text-decoration: line-through;
+}
+.planner-content .note-content label { cursor: pointer; }
+
+/* Planner bottom stats */
+.planner-stats {
+  margin-top: 20px; padding: 12px; background: #f0ece6; border-radius: 8px;
+  font-size: 0.85rem; color: #555;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app { padding: 12px; }
+  .tomato-svg { width: 130px; height: 130px; }
+  .tomato-time { font-size: 2.2rem; }
+  .timer-settings { flex-direction: column; align-items: center; gap: 6px; }
+  .timer-controls { flex-wrap: wrap; }
+  .btn { flex: 1; min-width: 80px; }
+}
